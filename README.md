@@ -19,6 +19,16 @@ The integral is Mathlib's Bochner integral for Lebesgue measure on `Fin n â†’ â„
 the closed cube `Set.Icc 0 1 = [0,1]^n`. The case `n = 0` is included. The proof uses only the
 axioms `propext`, `Classical.choice` and `Quot.sound` and contains no `sorry`.
 
+## Paper
+
+The written proof is in the preprint
+
+> J. F. Rudge, *Polynomials with vanishing moments on the unit cube*, Hexagon preprint
+> [hexagon:2612.02783](https://hexagonmath.org/2612.02783) (2026).
+
+The formal proof follows it. Docstrings in `Problem26/` that cite "paper" use its numbering, and
+`Gasull26.problem26` is its Corollary 1.3. The LaTeX source is in `paper/`.
+
 ## Trust base
 
 * `Challenge.lean` holds the statement above. It imports only Mathlib, uses only Mathlib
