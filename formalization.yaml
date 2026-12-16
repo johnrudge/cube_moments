@@ -1,0 +1,118 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# formalization.yaml v0.4.
+version: "v0.4"
+
+project:
+  name: "Gasull's Problem 26: vanishing moments of polynomials on the unit cube"
+  description: >-
+    A complete Lean 4 / Mathlib proof of Problem 26 of A. Gasull's list of open problems in
+    low-dimensional dynamical systems, for every number of variables: if f is a complex polynomial
+    in n variables and the integral of f(x)^m over the unit cube [0,1]^n vanishes for every m >= 1,
+    then f = 0. The proof reduces to algebraic coefficients. A Stokes-type argument on
+    semi-algebraic sets then shows that a nonzero counterexample would make (2 pi i)^(-1) a
+    Kontsevich-Zagier period. The last step uses the theorem that (2 pi i)^(-1) is not such a
+    period, taken from a vendored, trimmed copy of the OpenAI mathematics library's transcendence
+    development.
+  authors:
+    - name: "John F. Rudge"
+      orcid: "0000-0002-9399-7166"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "John F. Rudge"
+      orcid: "0000-0002-9399-7166"
+
+classification:
+  arxiv: ["math.CA", "math.NT"]
+  msc2020: ["26B99", "44A60", "11J81", "34C07"]
+
+sources:
+  - title: "Some open problems in low dimensional dynamical systems"
+    authors:
+      - "Armengol Gasull"
+    id: "arXiv:2012.02524"
+    type: "article"
+    location: "Problem 26 (moments of polynomials on [0,1]^n)"
+    relationship: "independently-proves"
+    note: >-
+      The source poses the statement as an open problem. This repository gives a proof of the
+      statement exactly as posed, for all n.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "OpenAI mathematics repository (Lean library OAI), including 'Monodromy and algebraic relations among periods'"
+    authors:
+      - "OpenAI"
+    id: "https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean"
+    type: "formalization"
+    location: "lean/OAI/NumberTheory/Transcendence (KZ period ring; (2 pi i)^(-1) is not a KZ period)"
+    relationship: "background"
+    note: >-
+      A trimmed, modified subset is vendored in OAI/ under Apache-2.0 (see VENDORED.md and NOTICE).
+      It supplies the transcendence input of the proof.
+    license: "Apache-2.0"
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/openai/math"
+    relationship: "builds-on"
+    note: "The transcendence theorem used in the final step is proved in the OpenAI Lean library, vendored here."
+
+status:
+  scope: >-
+    The full statement of Problem 26 is formalized and proved for every n >= 0, with complex
+    polynomial coefficients and Mathlib's Lebesgue integral over the closed cube. No hypothesis is
+    weakened. The proof development contains no sorry and uses only the standard axioms.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Gasull26.problem26"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["claude-opus-5-5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        AI-assisted (Claude). Several Claude Code agents ran under human direction: proof search
+        and Lean development of Problem26/, porting and trimming of the vendored OAI library to
+        Lean v4.35.0-rc2, and performance re-proofs of the heaviest files.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "API-only agents; Lean builds on a 32-core Linux workstation"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: >-
+    The mathematical strategy and the Lean code of Problem26/ were developed with Claude agents
+    and checked by Lean. The vendored OAI library was produced upstream by OpenAI and is used
+    as-is apart from the modifications listed in VENDORED.md.
+
+fidelity:
+  divergences: >-
+    None known. Challenge.lean states Problem 26 directly with Mathlib definitions:
+    MvPolynomial (Fin n) C, the Bochner integral over Set.Icc 0 1 in Fin n -> R, and all m >= 1.
+
+review:
+  status: "self-assessed"
+  notes: >-
+    The author's own check; there has been no independent review. The author has read the
+    formal statement in Challenge.lean against Gasull's formulation.
+    The proof development was not reviewed line by line; it is checked by the Lean kernel,
+    with axioms limited to propext, Classical.choice and Quot.sound.
+
+alignment:
+  namespace: "Gasull26"
+  statements:
+    - source: "Gasull, arXiv:2012.02524, Problem 26"
+      lean: "Gasull26.problem26"
+      module: "Solution"
+      status: "proved"
+      note: "Proved as Problem26.problem26 (Problem26/Final.lean); the statement is identical to Challenge.lean."
+
+acknowledgements: >-
+  Mathlib; the OpenAI mathematics repository (Apache-2.0), whose transcendence library is vendored
+  in OAI/; the Lean FRO and the Palomar registry tooling.
